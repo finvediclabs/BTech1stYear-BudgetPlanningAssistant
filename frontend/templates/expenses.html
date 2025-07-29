@@ -1,0 +1,69 @@
+{% extends 'layout.html' %}
+{% block title %}Expenses{% endblock %}
+{% block content %}
+<h2>Expenses</h2>
+<form method="post" action="/expenses/add" class="mb-3">
+  <div class="row g-2 align-items-center">
+    <div class="col-auto">
+      <input type="text" name="description" class="form-control" placeholder="Description" required>
+    </div>
+    <div class="col-auto">
+      <input type="number" step="0.01" name="amount" class="form-control" placeholder="Amount" required>
+    </div>
+    <div class="col-auto">
+      <input type="date" name="date" class="form-control" required>
+    </div>
+    <div class="col-auto">
+      <input type="number" name="category_id" class="form-control" placeholder="Category ID" required>
+    </div>
+    <div class="col-auto">
+      <input type="number" name="budget_id" class="form-control" placeholder="Budget ID" required>
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Add Expense</button>
+    </div>
+  </div>
+</form>
+<table class="table table-bordered">
+  <thead><tr><th>ID</th><th>Description</th><th>Amount</th><th>Date</th><th>Category</th><th>Budget</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for expense in expenses %}
+    <tr>
+      <td>{{ expense.id }}</td>
+      <td>{{ expense.description }}</td>
+      <td>{{ expense.amount }}</td>
+      <td>{{ expense.date }}</td>
+      <td>{{ expense.category_id }}</td>
+      <td>{{ expense.budget_id }}</td>
+      <td>
+        <a href="/expenses/edit/{{ expense.id }}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="/expenses/delete/{{ expense.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this expense?');">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if edit_expense %}
+<hr>
+<h3>Edit Expense</h3>
+<form method="post" action="/expenses/edit/{{ edit_expense.id }}">
+  <div class="mb-2">
+    <input type="text" name="description" class="form-control" value="{{ edit_expense.description }}" required>
+  </div>
+  <div class="mb-2">
+    <input type="number" step="0.01" name="amount" class="form-control" value="{{ edit_expense.amount }}" required>
+  </div>
+  <div class="mb-2">
+    <input type="date" name="date" class="form-control" value="{{ edit_expense.date }}" required>
+  </div>
+  <div class="mb-2">
+    <input type="number" name="category_id" class="form-control" value="{{ edit_expense.category_id }}" required>
+  </div>
+  <div class="mb-2">
+    <input type="number" name="budget_id" class="form-control" value="{{ edit_expense.budget_id }}" required>
+  </div>
+  <button type="submit" class="btn btn-success">Update</button>
+  <a href="/expenses" class="btn btn-secondary">Cancel</a>
+</form>
+{% endif %}
+{% endblock %} 
